@@ -2,46 +2,59 @@
 
 A comprehensive frontend interface for a Smart Hospital system, integrating a Gemini-powered AI Coordinator for patient registration and operational efficiency, built in accordance with BLU accounting standards (KMK No. 1981/2010).
 
-## Features
-
-- **Dashboard Ops**: Real-time visualization of operational efficiency and patient flow using Recharts.
-- **AI Coordinator**: A context-aware chatbot powered by Google Gemini (2.5 Flash) that handles:
-  - New patient pre-registration.
-  - General inquiries (hours, locations).
-  - Sensitive Data Protection (SDP) compliance warnings.
-- **Patient Registration Module**: Placeholder for EMR integration.
-- **Finance & BLU**: Placeholder for BLU financial reporting.
-
 ## Tech Stack
 
-- **Framework**: React 19 (No-build setup via ESM.sh)
+- **Framework**: React 18 + Vite
+- **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **AI**: Google GenAI SDK (Gemini 1.5/2.5)
-- **Icons**: Lucide React
+- **AI**: Google GenAI SDK (@google/genai)
 - **Charts**: Recharts
+- **Icons**: Lucide React
 
-## Setup & Running
+## Development Setup
 
-This project is designed to run directly in a browser or via a simple static file server, leveraging ES Modules and Import Maps.
-
-1. **Clone the repository**:
+1. **Install Dependencies**:
    ```bash
-   git clone https://github.com/yourusername/smart-hospital-simrs.git
+   npm install
    ```
 
-2. **Environment Configuration**:
-   The application requires a Google Gemini API Key.
-   - If running in a development environment that supports `process.env` injection (like Vite, Webpack, or StackBlitz), ensure `API_KEY` is set.
-   - If running locally, you may need to configure the `geminiService.ts` to use your key (Note: Never commit hardcoded keys to GitHub).
-
-3. **Serve the app**:
-   You can use any static file server. For example:
-   ```bash
-   npx serve .
+2. **Configure Environment Variables**:
+   Create a `.env` file in the root directory and add your Gemini API Key:
    ```
-   Open `http://localhost:3000` in your browser.
+   VITE_API_KEY=your_google_ai_studio_api_key_here
+   ```
 
-## Compliance
+3. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
+
+## Deployment Guide
+
+### GitHub
+
+1. Initialize git and commit your changes:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
+2. Push to your repository.
+
+### Netlify
+
+1. Log in to Netlify and select "Add new site" -> "Import an existing project".
+2. Connect to your GitHub repository.
+3. **Build Settings**:
+   - **Build command**: `npm run build`
+   - **Publish directory**: `dist`
+4. **Environment Variables**:
+   - Go to "Site configuration" > "Environment variables".
+   - Add a new variable named `VITE_API_KEY` with your actual Gemini API key value.
+5. Click "Deploy".
+
+## Compliance Note
 
 This system adheres to:
 - **Medical Privacy**: The AI is instructed strictly NOT to process sensitive clinical data (diagnosis, detailed history) in the chat interface.

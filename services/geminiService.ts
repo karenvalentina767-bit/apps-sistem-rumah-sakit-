@@ -1,19 +1,9 @@
-import { GoogleGenAI, ChatSession, GenerativeModel } from "@google/genai";
+import { GoogleGenAI, ChatSession } from "@google/genai";
 
 // Initialize the API client.
-// We safely access process.env to prevent ReferenceError in environments where process is undefined.
-const getApiKey = () => {
-  try {
-    if (typeof process !== 'undefined' && process.env?.API_KEY) {
-      return process.env.API_KEY;
-    }
-  } catch (e) {
-    // Ignore error if process is not defined
-  }
-  return 'YOUR_API_KEY_HERE';
-};
-
-const apiKey = getApiKey();
+// The API key must be obtained exclusively from process.env.API_KEY.
+// Assume this variable is pre-configured, valid, and accessible in the execution context.
+const apiKey = process.env.API_KEY || '';
 const ai = new GoogleGenAI({ apiKey });
 
 const SYSTEM_INSTRUCTION = `
@@ -42,6 +32,11 @@ BATASAN KRITIS (Compliance & Safety):
 let chatSession: ChatSession | null = null;
 
 export const initializeChat = async (): Promise<void> => {
+  if (!apiKey) {
+    console.error("API Key is missing.");
+    return;
+  }
+  
   try {
     chatSession = await ai.chats.create({
       model: 'gemini-2.5-flash',
@@ -56,12 +51,16 @@ export const initializeChat = async (): Promise<void> => {
 };
 
 export const sendMessageToGemini = async (message: string): Promise<string> => {
+  if (!apiKey) {
+    return "Konfigurasi API Key belum terpasang. Mohon hubungi administrator sistem.";
+  }
+
   if (!chatSession) {
     await initializeChat();
   }
 
   if (!chatSession) {
-     return "Maaf, sistem sedang mengalami gangguan koneksi ke server AI. Silakan periksa konfigurasi API Key atau coba sesaat lagi.";
+     return "Maaf, sistem sedang mengalami gangguan koneksi ke server AI. Silakan periksa koneksi internet Anda.";
   }
 
   try {
