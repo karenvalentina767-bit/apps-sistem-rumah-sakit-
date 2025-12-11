@@ -1,0 +1,5 @@
+{
+  "name": "aaps sistem rumah sakit ",
+  "description": "A comprehensive Hospital Information Management System (SIMRS) interface integrated with a Gemini-powered AI Coordinator for patient registration, operational efficiency tracking, and general inquiries, strictly adhering to BLU accounting and data privacy standards.",
+  "requestFramePermissions": []
+}
