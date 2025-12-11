@@ -1,15 +1,22 @@
 import React from 'react';
-import { ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Minus, Activity, Clock, CheckCircle, Users, TrendingUp } from 'lucide-react';
 import { Metric } from '../types';
-import * as LucideIcons from 'lucide-react';
 
 interface StatsCardProps {
   metric: Metric;
 }
 
+// Explicit mapping to prevent runtime errors with dynamic imports
+const iconMap: Record<string, React.ElementType> = {
+  'Activity': Activity,
+  'Clock': Clock,
+  'CheckCircle': CheckCircle,
+  'Users': Users,
+  'TrendingUp': TrendingUp
+};
+
 export const StatsCard: React.FC<StatsCardProps> = ({ metric }) => {
-  // Dynamic icon rendering
-  const IconComponent = (LucideIcons as any)[metric.iconName] || LucideIcons.Activity;
+  const IconComponent = iconMap[metric.iconName] || Activity;
 
   return (
     <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300">

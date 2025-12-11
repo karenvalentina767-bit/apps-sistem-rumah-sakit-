@@ -1,9 +1,19 @@
 import { GoogleGenAI, ChatSession, GenerativeModel } from "@google/genai";
 
-// Initialize the API client. 
-// Ideally process.env.API_KEY is available. 
-// If running in a sandbox without env vars, this might fail unless mocked or polyfilled.
-const apiKey = process.env.API_KEY || 'YOUR_API_KEY_HERE'; 
+// Initialize the API client.
+// We safely access process.env to prevent ReferenceError in environments where process is undefined.
+const getApiKey = () => {
+  try {
+    if (typeof process !== 'undefined' && process.env?.API_KEY) {
+      return process.env.API_KEY;
+    }
+  } catch (e) {
+    // Ignore error if process is not defined
+  }
+  return 'YOUR_API_KEY_HERE';
+};
+
+const apiKey = getApiKey();
 const ai = new GoogleGenAI({ apiKey });
 
 const SYSTEM_INSTRUCTION = `
@@ -30,7 +40,6 @@ BATASAN KRITIS (Compliance & Safety):
 `;
 
 let chatSession: ChatSession | null = null;
-let model: GenerativeModel | null = null;
 
 export const initializeChat = async (): Promise<void> => {
   try {
@@ -43,7 +52,6 @@ export const initializeChat = async (): Promise<void> => {
     });
   } catch (error) {
     console.error("Failed to initialize chat session", error);
-    // Fallback or retry logic could go here
   }
 };
 
@@ -53,7 +61,7 @@ export const sendMessageToGemini = async (message: string): Promise<string> => {
   }
 
   if (!chatSession) {
-     return "Maaf, sistem sedang mengalami gangguan koneksi ke server AI. Silakan coba sesaat lagi.";
+     return "Maaf, sistem sedang mengalami gangguan koneksi ke server AI. Silakan periksa konfigurasi API Key atau coba sesaat lagi.";
   }
 
   try {
